@@ -192,8 +192,15 @@ Fabric and Forge cover 1.21.10 and 1.21.11.
 
 **Forge needs Architectury Loom 1.17.487 or newer for 26.x.** On 1.17.485 Loom
 throws an NPE setting Minecraft up on the Forge platform. 1.17.487 fixes that,
-so the Forge branch is pinned to it. The other branches stay on 1.17.485 for
-now. Like NeoForge, Forge has no 26.4 build yet.
+so the Forge branch is pinned to it. NeoForge stays on 1.17.485 for now. Like
+NeoForge, Forge has no 26.4 build yet.
+
+**Fabric 26.x keeps Fabric Loom off its classpath.** Both Looms share the
+`net.fabricmc.loom` packages, so with both declared Fabric Loom's classes
+shadow Architectury Loom's. Fabric Loom 1.17.17 can't parse 26.4's LWJGL
+version (`3.4.3-mojang`), and the fix needs a Fabric Loom that needs a newer
+Gradle. So `fabric/build.gradle` picks one Loom per version in `buildscript`:
+Architectury Loom 1.17.495 for 26.x, Fabric Loom 1.17.17 below that.
 
 **Fabric goes all the way through 26.4.** 26.x has no Yarn —
 intermediary exists, Yarn does not — because the game ships unobfuscated and the
