@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       minecraft:
-        description: Minecraft version to look up, e.g. 26.2 or 26.3
+        description: Minecraft version to look up, e.g. 26.3 or 26.4
         required: true
         type: string
 

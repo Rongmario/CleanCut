@@ -15,12 +15,12 @@ on one.
 
 Every loader and every Minecraft version is built from this one branch.
 
-Every Minecraft release each loader ever shipped for, from 1.14.4 to 26.3,
-plus the current 26.4 snapshot on Fabric, with 102 jars in all.
+Every Minecraft release each loader ever shipped for, from 1.14.4 to 26.4,
+with 102 jars in all.
 
 | Loader   | Minecraft versions                                                            |
 |----------|-------------------------------------------------------------------------------|
-| Fabric   | 1.14.4, 1.15–1.15.2, 1.16–1.16.5, 1.17–1.17.1, 1.18–1.18.2, 1.19–1.19.4, 1.20–1.20.6, 1.21–1.21.11, 26.1–26.1.2, 26.2–26.3, 26.4-snapshot-8 |
+| Fabric   | 1.14.4, 1.15–1.15.2, 1.16–1.16.5, 1.17–1.17.1, 1.18–1.18.2, 1.19–1.19.4, 1.20–1.20.6, 1.21–1.21.11, 26.1–26.1.2, 26.2–26.4 |
 | Quilt    | same jars as Fabric                                                           |
 | Forge    | 1.14.4, 1.15–1.15.2, 1.16.3–1.16.5, 1.17.1, 1.18–1.18.2, 1.19–1.19.4, 1.20–1.20.4, 1.20.6, 1.21, 1.21.1, 1.21.3–1.21.11, 26.1–26.1.2, 26.2–26.3 |
 | NeoForge | 1.20.2–1.20.6, 1.21–1.21.9, 26.1–26.1.2, 26.2–26.3                            |
@@ -78,8 +78,8 @@ Only one snapshot is carried at a time, the current one. When the next lands,
 the row moves rather than accumulating — a snapshot nobody can download any
 more is not worth a build job.
 
-The ceilings differ per loader — 26.3 on Forge and NeoForge, and the 26.4
-snapshot on Fabric — for the reasons described under
+The ceilings differ per loader — 26.3 on Forge and NeoForge, and 26.4 on
+Fabric — for the reasons described under
 [Newer Minecraft](#newer-minecraft).
 
 ## How the repository is laid out
@@ -192,10 +192,17 @@ Fabric and Forge cover 1.21.10 and 1.21.11.
 
 **Forge needs Architectury Loom 1.17.487 or newer for 26.x.** On 1.17.485 Loom
 throws an NPE setting Minecraft up on the Forge platform. 1.17.487 fixes that,
-so the Forge branch is pinned to it. The other branches stay on 1.17.485 for
-now. Like NeoForge, Forge doesn't publish builds for 26.4 snapshots.
+so the Forge branch is pinned to it. NeoForge stays on 1.17.485 for now. Like
+NeoForge, Forge has no 26.4 build yet.
 
-**Fabric goes all the way to the current snapshot.** 26.x has no Yarn —
+**Fabric 26.x keeps Fabric Loom off its classpath.** Both Looms share the
+`net.fabricmc.loom` packages, so with both declared Fabric Loom's classes
+shadow Architectury Loom's. Fabric Loom 1.17.17 can't parse 26.4's LWJGL
+version (`3.4.3-mojang`), and the fix needs a Fabric Loom that needs a newer
+Gradle. So `fabric/build.gradle` picks one Loom per version in `buildscript`:
+Architectury Loom 1.17.495 for 26.x, Fabric Loom 1.17.17 below that.
+
+**Fabric goes all the way through 26.4.** 26.x has no Yarn —
 intermediary exists, Yarn does not — because the game ships unobfuscated and the
 names in the jar are Mojang's. So the Fabric sources carry both spellings, as
 described under [How the repository is laid out](#how-the-repository-is-laid-out),
@@ -209,10 +216,9 @@ version they target.
 
 Yarn's unpick v3 is *not* a wall, despite an earlier note here saying so.
 
-**NeoForge stops at 26.3, because that is as far as NeoForge goes.** It doesn't
-publish builds for 26.4 snapshots yet, so there is nothing to build against.
-Run the **Loader builds** workflow against the current snapshot to see whether
-that has changed. If it has, add the target with the three steps below.
+**NeoForge stops at 26.3, because that is as far as NeoForge goes.** There was no
+26.4 build on its Maven when 26.4 shipped, so there is nothing to build against.
+Run the **Loader builds** workflow against `26.4` to see whether that has changed. If it has, add the target with the three steps below.
 
 ## Adding a Minecraft version
 

@@ -48,9 +48,8 @@ stonecutter {
                     '1.21.6', '1.21.7', '1.21.8',
                     '1.21.9', '1.21.10', '1.21.11',
                     // From 26 the game ships unobfuscated, so there is no Yarn
-                    // and the sources switch to Mojang names. 26.4-snapshot-8
-                    // is the current snapshot; older ones aren't kept.
-                    '26.1', '26.1.1', '26.1.2', '26.2', '26.3', '26.4-snapshot-8'
+                    // and the sources switch to Mojang names.
+                    '26.1', '26.1.1', '26.1.2', '26.2', '26.3', '26.4'
             )
         }
 
@@ -86,7 +85,7 @@ stonecutter {
                     // 1.21.10 and 1.21.11 are packaged in a way this Loom
                     // can't read - see "Newer Minecraft" in README.md.
                     '26.1', '26.1.1', '26.1.2', '26.2', '26.3'
-                    // No 26.4 snapshot: NeoForge has published nothing for that
+                    // No 26.4: NeoForge has published nothing for that
                     // line yet. Run the "Loader builds" workflow to check.
             )
         }

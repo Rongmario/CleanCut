@@ -1,10 +1,26 @@
+// Minecraft 26 ships unobfuscated, and Fabric Loom has no mode for that - it
+// requires a mappings dependency that no longer exists for those versions.
+// Architectury Loom's no-remap plugin does, and it drives the Fabric platform
+// as well as the other two.
+//
+// Only one Loom goes on a version's classpath. Both are built from the same
+// `net.fabricmc.loom` packages, so with both present Fabric Loom's classes win
+// and Architectury Loom runs on them.
+
+buildscript {
+    repositories {
+        maven { url = 'https://maven.fabricmc.net/' }
+        maven { url = 'https://maven.architectury.dev/' }
+        gradlePluginPortal()
+    }
+    dependencies {
+        classpath project.name.startsWith('26')
+                ? 'dev.architectury:architectury-loom:1.17.495'
+                : 'net.fabricmc:fabric-loom:1.17.17'
+    }
+}
+
 plugins {
-    // Minecraft 26 ships unobfuscated, and Fabric Loom has no mode for that -
-    // it requires a mappings dependency that no longer exists for those
-    // versions. Architectury Loom's no-remap plugin does, and it drives the
-    // Fabric platform as well as the other two.
-    id 'fabric-loom' version '1.17.17' apply false
-    id 'dev.architectury.loom-no-remap' version '1.17.485' apply false
     id 'me.modmuss50.mod-publish-plugin' version '2.2.0'
 }
 
@@ -65,7 +81,7 @@ def versionData = [
         '26.1.2' : [mappings: null, java: 25, loader: '0.19.3'],
         '26.2'   : [mappings: null, java: 25, loader: '0.19.3'],
         '26.3'   : [mappings: null, java: 25, loader: '0.19.5'],
-        '26.4-snapshot-8': [mappings: null, java: 25, loader: '0.20.1'],
+        '26.4'   : [mappings: null, java: 25, loader: '0.20.1'],
 ]
 
 def minecraftVersion = stonecutter.current.version
