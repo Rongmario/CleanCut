@@ -221,7 +221,7 @@
   },
   {
     "branch": "fabric",
-    "minecraft": "26.4-snapshot-8",
+    "minecraft": "26.4",
     "java": 25
   },
   {
